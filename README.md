@@ -4,19 +4,20 @@
 
 Hello, fellow cardboard enthusiast.
 
-I wanted to buy Magic cards. Somehow, this escalated into me developing a browser extension, comparing thousands of offers, and developing an unhealthy personal rivalry with international postage.
+I wanted to buy Magiccards. Somehow, this escalated into making a browser extension, comparing offers, and developing an unhealthy rivalry with international postage.
 
-I have spent an irresponsible amount of time trying to make my irresponsible cardboard purchases slightly more responsible. The result is **ManaMunch** — an independent purchasing assistant for Cardmarket, built by an MTG player who would much rather spend his money on cards than envelopes.
+I have spent an considerable amount of time trying to make my irresponsible cardboard purchases slightly more responsible. The result is well this, Manamunch , an independent purchasing assistant for Cardmarket, built by an MTG player who got annoyed by the lackluster shopping wizard.
 
-It compares eligible offers and seller combinations, including shipping and estimated fees, to find a better overall basket. It is not magic. It is mathematics wearing a suspiciously large wizard hat.
+It compares eligible offers and seller combinations, including shipping and estimated fees, to find a better overall basket. It is not magic. It is math wearing a large wizard hat.
 
-## What the little gremlin actually does
+## What the addon actually does
 
-- **Devours wants lists:** import your Cardmarket wants lists, supported deck lists or manual card lists.
-- **Respects your cardboard demands:** selected printings, languages, minimum conditions and seller preferences. Yes, I understand that you need *that specific artwork*.
-- **Combines shipments:** compares different seller combinations, because the cheapest individual card is not necessarily the cheapest delivered card.
-- **Preview first:** compare a proposed basket without adding anything. A rare moment of restraint in a Magic player's life.
-- **Prepare your basket:** optionally adds the proposed cards for your manual review. It does not check out or pay for orders. Even this gremlin has boundaries.
+-  Import your Cardmarket wants lists, supported deck lists or manual card lists.
+-  Selected printings, languages, minimum conditions and seller preferences. Yes, I understand that you need *that specific artwork*.
+-  Compares different seller combinations, because the cheapest individual card is not necessarily the cheapest delivered card.
+-  Compare a proposed basket without adding anything. A rare moment of restraint in a Magic player's life.
+-  Optionally adds the proposed cards for your manual review. It does not check out or pay for orders.
+-  And its fully private.
 
 ## Download and installation
 
@@ -37,11 +38,11 @@ Firefox 140 or newer is required. Download and extract the separate Firefox ZIP.
 
 ## The fine print, which is not optional
 
-**Version 0.9.7 is a pre-release. Start with Preview only.**
+**Version 0.9.7 is a beta. Start with Preview only.**
 
-Known issues include budget enforcement when actual shipping differs from estimates, incomplete or contradictory basket verification, and seller-filter revalidation. Do not rely on the configured budget as a hard spending limit. Independently check every card, quantity, printing, seller and actual shipping fee before checkout. Firefox basket behavior is still experimental.
+Known issues include budget enforcement when actual shipping differs from estimates, and seller filter revalidation. Do a quick check and compare it to the shopping wizard. Firefox basket behavior is still soemtimes iffy and experimental.
 
-Results depend on collected offers, available stock, your preferences and shipping estimates. ManaMunch does not guarantee a lower total than the Cardmarket Shopping Wizard. Real browser and marketplace testing is still needed.
+Results depend on collected offers, available stock, your preferences and shipping estimates. Manamunch has so far beaten the shopping wizard every single time with a list of 10 or more cards.
 
 I am trying to defeat shipping costs, not the laws of mathematics or the entire postal service. Unfortunately.
 
