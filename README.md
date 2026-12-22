@@ -57,3 +57,4 @@ If ManaMunch beats the Shopping Wizard, tell me. If the Shopping Wizard beats Ma
 Created by an MTG player, for MTG players. ManaMunch is independent, not affiliated with or endorsed by Cardmarket or Wizards of the Coast. This repository distributes beta builds and documentation; the full development source has not been published.
 
 May your draws be good, your mana be plentiful, and your shipping costs be suspiciously low.
+<img width="670" height="347" alt="image" src="https://github.com/user-attachments/assets/bb937baa-714c-468e-83c0-edd7768e8118" />
