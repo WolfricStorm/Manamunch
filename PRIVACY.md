@@ -1,0 +1,18 @@
+# ManaMunch privacy policy
+
+Effective: 22 December 2026. ManaMunch is an independent browser extension, not affiliated with Cardmarket, Wizards of the Coast or the external services it uses.
+
+## Local processing
+ManaMunch stores purchase lists, card/printing preferences, captured seller offers, shipping estimates, basket snapshots, purchasing history, settings, and workflow checkpoints in browser-local extension storage. These enable the purchasing assistant and recovery after interruption. ManaMunch has no separate user account or developer-hosted synchronization service. It does not automatically transmit the full workspace, Cardmarket account credentials, payment details, shipping address or phone number to the developer. Backups and diagnostic exports are created locally when requested. Backups may contain your purchase and seller data; share them only with trusted recipients. Diagnostic exports contain aggregate counts, timing and cost information, not raw page contents or account details.
+
+## Requested site access and external services
+- **Cardmarket:** if you grant website access, the extension reads supported Magic product, wants-list and shopping-cart pages, applies supported filters, and prepares the basket when you explicitly choose Optimize. It reads relevant publicly displayed seller and price data, and shipping summaries. Native Cardmarket requests operate within your signed-in browser session, under Cardmarket's privacy policy and terms. Preview does not read or modify the shopping cart; the extension never checks out or processes payments.
+- **Scryfall:** card names, printing identifiers, set and collector information are sent to its public card-data service to resolve and display printings. Card images are loaded from approved Scryfall/Cardmarket image hosts. The services can receive normal connection metadata, including IP address. Scryfall access is requested for card-data functionality.
+- **Archidekt:** when you request public deck import, the deck identifier is sent to Archidekt to retrieve that deck. Moxfield and other lists may be imported from a file instead.
+- **Formspree:** sending feedback is optional. Only when you select Send feedback, the message, extension version, optional email and optional aggregate selected/verified/unresolved run counts are sent to the developer through Formspree. Avoid entering sensitive information in feedback. You can instead copy feedback without transmitting it. In Firefox the corresponding browser consent is requested before sending.
+- **Ko-fi:** donation links open the external Ko-fi website only when selected. The extension does not process donations or receive payment credentials. The advertisement placeholder does not load an ad or third-party tracking script.
+
+The extension does not sell personal information, use advertising trackers, or send automatic analytics reports. Third-party websites process requests under their own privacy policies. They may independently retain service logs or other data according to those policies.
+
+## Your controls
+You can revoke optional website access through your browser's extension settings; this may disable the corresponding functionality. You can remove individual lists and saved offers, export backups, clear extension data or uninstall. Local data is not synchronized by ManaMunch. Feedback already sent may be held by the developer and Formspree for support purposes; contact the developer to request access or deletion of feedback you provided. Do not include private data in a public GitHub issue. For a privacy inquiry, use the extension's Feedback feature (provide a contact email if you want a reply) or visit the [project repository](https://github.com/WolfricStorm/Manamunch).
