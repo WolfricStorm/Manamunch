@@ -1,0 +1,24 @@
+ManaMunch 0.9.8 — 22 December 2026
+
+603/603 offline regression tests passed (including 14 audit checks and 5 new release checks). Five old happy-path fixture assertions were adapted to include exact listing evidence; generic product-only evidence now fails explicitly. Version assertions updated. No other old tests removed. 1,000 + 500 + 400 prior independent oracle/coverage cases: no mismatches/stock errors. 61 interrupted basket workflows and eight corrupt journals: no errors. Dynamic shipping exact oracle: 1,800/1,800 matched, zero invariant failures. Larger flat-price oracle: 120/120 matched, zero price gaps or stock errors (previous release: 24 gaps). All synthetic, no new real marketplace requests. Live marketplace prices and coverage are not proven by these results.
+
+Real installed Chromium smoke test attempted with Playwright, failed to start because the required browser executable is missing. Firefox, Opera and Edge executables likewise not available. Packaged Chromium/Firefox mocked-browser dashboards were tested; real-browser validation is pending. No cart mutation or checkout performed.
+ORACLE {"cases":1000,"partial":475,"full":525,"errors":[],"errorCount":0,"mismatchCount":0,"mismatch":[],"exactMismatch":0,"ms":475.892295}
+BENCH {"n":10,"offers":200,"items":10,"shipments":8,"ms":22.981403999999998,"rssMB":58.46875}
+BENCH {"n":61,"offers":1220,"items":61,"shipments":31,"ms":106.75122699999997,"rssMB":72.8203125}
+BENCH {"n":100,"offers":2000,"items":100,"shipments":42,"ms":355.6199240000001,"rssMB":98.96875}
+BENCH {"n":200,"offers":4000,"items":200,"shipments":63,"ms":398.97766,"rssMB":117.75390625}
+BENCH {"n":500,"offers":10000,"items":500,"shipments":108,"ms":1048.896807,"rssMB":189.70703125}
+BENCH {"n":1000,"offers":20000,"items":1000,"shipments":126,"ms":3090.058582,"rssMB":253.94921875}
+CAPACITY {"cases":500,"errors":0}
+JOURNAL {"rows":20000,"pages":8,"ms":126.19728699999996}
+CORRUPTION {"cases":8,"accepted":[]}
+CACHE {"before":20001,"pruned":10780,"remaining":9221}
+BASKET {"cases":61,"errors":[]}
+MEDIUM_COVERAGE {"cases":200,"missed":0,"maxLost":0,"examples":[],"ms":320.865417}
+MEDIUM_FULL {"cases":200,"missed":0,"examples":[],"ms":377.0300589999997}
+{"cases":1800,"exact":1800,"unknown":530,"partial":857,"existing":450,"failures":0,"exactFailures":0,"firstFailures":[],"invariants":0,"firstInvariants":[],"ms":6614}
+{"cases":120,"gapCases":0,"maxGap":0,"totalGap":0,"allocationErrors":0,"worst":null,"examples":[],"ms":2824}
+
+Comparison against 0.9.7 (300 synthetic scenarios):
+{"cases":300,"improved":2,"same":298,"worse":0,"maxSaving":145,"totalSaving":266,"baseMs":13836,"newMs":14434}
