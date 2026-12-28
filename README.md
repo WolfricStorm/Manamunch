@@ -36,9 +36,9 @@ Firefox 140 or newer is required. Download and extract the separate Firefox ZIP.
 
 ## The fine print, which is not optional
 
-**Version 0.9.8 is a beta release candidate. Start with Preview only.**
+**[Version 0.9.85](https://github.com/WolfricStorm/Manamunch/releases/tag/v0.9.85) is the current beta. Start with Preview only.**
 
-The new build improves budget safeguards, seller and basket verification, and local pricing optimization. 603 automated offline checks passed; live browser-store and Cardmarket validation remain pending. See the [0.9.8 release notes](RELEASE-0.9.8.md) and [test results](TEST-RESULTS-0.9.8.txt).
+The new build adds guided setup, improved exact-printing previews, safer shipping-cost corrections and more useful local diagnostics. The optional extra cost per card now defaults to €0.00. All 633 automated tests passed, plus 1,920 exhaustive optimizer comparisons with no discrepancies. Live price comparisons remain necessary. See the [0.9.85 release notes](RELEASE-0.9.85.md) and [test results](TEST-RESULTS-0.9.85.txt).
 
 Actual prices depend on collected offers, available stock, your preferences and shipping estimates. Compare the result to the Shopping Wizard and inspect the real basket before purchasing. Firefox basket behavior remains experimental.
 
@@ -52,7 +52,7 @@ Please do not include credentials, addresses, order details or other private inf
 
 ## Found a bug? Excellent. I fear nothing. (This is a lie.)
 
-If ManaMunch beats the Shopping Wizard, tell me. If the Shopping Wizard beats ManaMunch, tell me that too. Especially that. Open an [issue](https://github.com/WolfricStorm/Manamunch/issues) with your browser, extension version, what happened, and anonymized comparison results or screenshots. Help me make this increasingly elaborate excuse to buy more cardboard actually useful.
+If ManaMunch beats the Shopping Wizard, tell me. If the Shopping Wizard beats ManaMunch, tell me that too. Especially that. Open an [issue](https://github.com/WolfricStorm/Manamunch/issues) with your browser, extension version, what happened, and anonymized comparison results or screenshots. For troubleshooting, use Settings → Data & backups → Export diagnostics and attach the file manually if you choose. Help me make this increasingly elaborate excuse to buy more cardboard actually useful.
 
 Created by an MTG player, for MTG players. ManaMunch is independent, not affiliated with or endorsed by Cardmarket or Wizards of the Coast. This repository distributes beta builds and documentation; the full development source has not been published.
 
