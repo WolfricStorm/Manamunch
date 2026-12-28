@@ -1,0 +1,7 @@
+ManaMunch 0.9.85 — offline validation
+633 automated tests passed; 0 failed, 0 cancelled or skipped.
+1,800 independent exhaustive dynamic-shipping cases passed with no discrepancy or allocation invariant violation.
+120 independent large flat-shipping subset comparisons passed with no price gaps or allocation errors.
+Targeted shipping-correction tests passed for numeric product links, confirmed replacements and safe refusal when a removal control is unavailable.
+ZIP integrity checks passed for both browser packages.
+All results are from offline tests and mock browser workflows, not a live marketplace benchmark. Review the real basket before purchasing.
