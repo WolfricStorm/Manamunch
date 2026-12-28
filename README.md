@@ -36,9 +36,9 @@ Firefox 140 or newer is required. Download and extract the separate Firefox ZIP.
 
 ## The fine print, which is not optional
 
-**[Version 0.9.86](https://github.com/WolfricStorm/Manamunch/releases/tag/v0.9.86) is the current beta. Start with Preview only.**
+**[Version 0.9.87](https://github.com/WolfricStorm/Manamunch/releases/tag/v0.9.87) is the current beta. Start with Preview only.**
 
-This build improves shipping-cost corrections with a second verified route for a newly added single-listing shipment, plus more useful local diagnostics. The optional extra cost per card defaults to €0.00. All 636 automated tests passed, plus 1,920 independent optimization scenarios without failures. Live price comparisons remain necessary. See the [0.9.86 release notes](https://github.com/WolfricStorm/Manamunch/releases/tag/v0.9.86).
+This build prioritizes the lowest estimated delivered total, removes automatic shipping-risk premiums, and compares cheaper alternatives after a verified run. Spending extra to reduce shipments requires explicit approval; the default allowance is €0.00. All 639 automated tests passed, plus 1,920 independent optimization scenarios without failures. Live price comparisons remain necessary. See the [0.9.87 release notes](https://github.com/WolfricStorm/Manamunch/releases/tag/v0.9.87).
 
 Actual prices depend on collected offers, available stock, your preferences and shipping estimates. Compare the result to the Shopping Wizard and inspect the real basket before purchasing. Firefox basket behavior remains experimental.
 
