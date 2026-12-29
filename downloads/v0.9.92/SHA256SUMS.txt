@@ -1,0 +1,2 @@
+52248c33895d2c952ef0b9df6131a53bcf676e74d5257e7360c540c1602134d0  ManaMunch-extension-v0.9.92.zip
+da49c7aa3b01291d41aae43205b21ae02fe0a30721bad9efeeacf184d3547665  ManaMunch-firefox-v0.9.92.zip

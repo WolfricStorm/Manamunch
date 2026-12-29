@@ -19,7 +19,13 @@ I have spent a considerable amount of time trying to make my irresponsible cardb
 
 ## Download and installation
 
-Acquire the creature from [Releases](https://github.com/WolfricStorm/Manamunch/releases). Official browser-store installation links will be added when those builds are approved.
+Acquire the creature. **Version 0.9.92** is available for manual installation.
+
+- [ManaMunch-extension-v0.9.92.zip](downloads/v0.9.92/ManaMunch-extension-v0.9.92.zip?raw=true) — Chrome, Edge and Opera GX
+- [ManaMunch-firefox-v0.9.92.zip](downloads/v0.9.92/ManaMunch-firefox-v0.9.92.zip?raw=true) — Firefox
+- [Release notes](RELEASE-0.9.92.md) · [SHA-256 checksums](downloads/v0.9.92/SHA256SUMS.txt)
+
+Earlier versions remain available under [Releases](https://github.com/WolfricStorm/Manamunch/releases).
 
 ### Chrome, Edge and Opera (including Opera GX)
 
@@ -36,9 +42,11 @@ Firefox 140 or newer is required. Download and extract the separate Firefox ZIP.
 
 ## The fine print, which is not optional
 
-**[Version 0.9.87](https://github.com/WolfricStorm/Manamunch/releases/tag/v0.9.87) is the current beta. Start with Preview only.**
+**Version 0.9.92 is the current beta.** Optimize checks the basket first and offers to empty it only when items are present. Review the estimate before choosing Fill basket.
 
-This build prioritizes the lowest estimated delivered total, removes automatic shipping-risk premiums, and compares cheaper alternatives after a verified run. Spending extra to reduce shipments requires explicit approval; the default allowance is €0.00. All 639 automated tests passed, plus 1,920 independent optimization scenarios without failures. Live price comparisons remain necessary. See the [0.9.87 release notes](https://github.com/WolfricStorm/Manamunch/releases/tag/v0.9.87).
+This version improves recovery after Cardmarket access interruptions and deferred basket verification. It preserves the established cost solver and shipping-rate calculations. The interface combines purchasing and importing, keeps individual card review on List(s), and makes Fill basket and Export diagnostics easier to find.
+
+All 700 offline regression tests and 1,920 independent optimization scenarios passed. Live Cardmarket and visual browser testing remain pending. See the [complete release notes](RELEASE-0.9.92.md).
 
 Actual prices depend on collected offers, available stock, your preferences and shipping estimates. Compare the result to the Shopping Wizard and inspect the real basket before purchasing. Firefox basket behavior remains experimental.
 
@@ -52,7 +60,7 @@ Please do not include credentials, addresses, order details or other private inf
 
 ## Found a bug? Excellent. I fear nothing. (This is a lie.)
 
-If ManaMunch beats the Shopping Wizard, tell me. If the Shopping Wizard beats ManaMunch, tell me that too. Especially that. Open an [issue](https://github.com/WolfricStorm/Manamunch/issues) with your browser, extension version, what happened, and anonymized comparison results or screenshots. For troubleshooting, use Settings → Data & backups → Export diagnostics and attach the file manually if you choose. Help me make this increasingly elaborate excuse to buy more cardboard actually useful.
+If ManaMunch beats the Shopping Wizard, tell me. If the Shopping Wizard beats ManaMunch, tell me that too. Especially that. Open an [issue](https://github.com/WolfricStorm/Manamunch/issues) with your browser, extension version, what happened, and anonymized comparison results or screenshots. For troubleshooting, use Export diagnostics in the dashboard header and attach the file manually if you choose. Help me make this increasingly elaborate excuse to buy more cardboard actually useful.
 
 Created by an MTG player, for MTG players. ManaMunch is independent, not affiliated with or endorsed by Cardmarket or Wizards of the Coast. This repository distributes beta builds and documentation; the full development source has not been published.
 
