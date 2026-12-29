@@ -1,0 +1,122 @@
+name: Publish ManaMunch stores
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag (e.g. v0.9.94)
+        required: true
+        type: string
+      publish:
+        description: Submit to enabled stores (unchecked = validation only)
+        type: boolean
+        default: false
+      target:
+        description: Which store to submit (if publishing)
+        type: choice
+        options: [both, chrome, firefox]
+        default: both
+permissions:
+  contents: read
+concurrency:
+  group: manamunch-store-publishing
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Download exact published release assets
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
+          test "$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft')" = false
+          echo "tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+          mkdir -p release
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern "ManaMunch-extension-${RELEASE_TAG}.zip" \
+            --pattern "ManaMunch-firefox-${RELEASE_TAG}.zip" \
+            --pattern SHA256SUMS.txt --dir release
+          python scripts/publish-stores.py verify "$RELEASE_TAG" release
+          printf '## Release %s\nBoth ZIPs validated. Opera: [upload Chromium ZIP manually](https://addons.opera.com/developer/).\n' "$RELEASE_TAG" >> "$GITHUB_STEP_SUMMARY"
+
+  chrome:
+    needs: verify
+    if: vars.AUTO_PUBLISH_CHROME == 'true' && (github.event_name == 'release' || (inputs.publish && (inputs.target == 'both' || inputs.target == 'chrome')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch verified packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.verify.outputs.tag }}
+        run: |
+          mkdir -p release
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "ManaMunch-extension-${RELEASE_TAG}.zip" --pattern "ManaMunch-firefox-${RELEASE_TAG}.zip" --pattern SHA256SUMS.txt --dir release
+      - name: Submit new Chrome version
+        env:
+          RELEASE_TAG: ${{ needs.verify.outputs.tag }}
+          CHROME_PUBLISHER_ID: ${{ vars.CHROME_PUBLISHER_ID }}
+          CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
+          CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
+          CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
+        run: python scripts/publish-stores.py chrome "$RELEASE_TAG" release
+
+  firefox:
+    needs: verify
+    if: vars.AUTO_PUBLISH_FIREFOX == 'true' && (github.event_name == 'release' || (inputs.publish && (inputs.target == 'both' || inputs.target == 'firefox')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch verified packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.verify.outputs.tag }}
+        run: |
+          mkdir -p release
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "ManaMunch-extension-${RELEASE_TAG}.zip" --pattern "ManaMunch-firefox-${RELEASE_TAG}.zip" --pattern SHA256SUMS.txt --dir release
+      - name: Fetch private reviewer source (no public artifacts)
+        env:
+          GH_TOKEN: ${{ secrets.FIREFOX_SOURCE_READ_TOKEN }}
+          RELEASE_TAG: ${{ needs.verify.outputs.tag }}
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN"
+          test "$(gh api repos/WolfricStorm/Manamunch-private --jq '.private')" = true
+          gh release download "$RELEASE_TAG" --repo WolfricStorm/Manamunch-private \
+            --pattern "ManaMunch-reviewer-source-${RELEASE_TAG}.zip" --dir release
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24.24.0"
+      - name: Rebuild private source and compare packages
+        env:
+          RELEASE_TAG: ${{ needs.verify.outputs.tag }}
+        run: |
+          node --version
+          python scripts/publish-stores.py verify-source "$RELEASE_TAG" release
+      - name: Submit new Firefox version and private reviewer archive
+        env:
+          RELEASE_TAG: ${{ needs.verify.outputs.tag }}
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: python scripts/publish-stores.py firefox "$RELEASE_TAG" release
+      - name: Remove private source from runner
+        if: always()
+        run: rm -f release/ManaMunch-reviewer-source-*.zip
